@@ -58,6 +58,7 @@ Write (always confirm first):
 - `save_goal`: create, change or delete a goal.
 - `save_pocket`, `move_pocket_money`: create, change or delete a pocket; move money between free money and a pocket. This only changes the dashboard's count: no money leaves any account.
 - `save_sales`, `add_sale_photo`: add or update items for sale and refunds; add a photo.
+- `set_account_balance`: set today's balance of an account, as the user reads it in their bank's app. Name the account as `overview` lists it. No money moves: only the starting number changes. Not for Stripe or PayPal, whose balance is read from the service.
 - `undo_last_change`: undo the last change.
 
 ## Common requests
@@ -71,6 +72,8 @@ Write (always confirm first):
 **"What's left to categorize?"** Call `transactions` with `unassigned: true`. Suggest an item for each transaction from its description and from similar assigned ones; assign with `assign_transaction` only the ones the user confirms.
 
 **"Set aside money for taxes / a trip"** Use pockets: create with `save_pocket` if needed, then `move_pocket_money` with `direction: "in"`. Explain that the money stays on the accounts and only free money goes down.
+
+**"My bank balance is now 2,310"** Call `overview` to find the account by name, confirm which one, then `set_account_balance` with `account` and `amount`. Say that cash, safe to spend and forecasts follow once the dashboard recalculates.
 
 **"I sold / listed something"** Use `sales` to find it and `save_sales` to mark it sold or update it. If the Cash Flow item is linked to Sales the forecast updates by itself; otherwise offer to lower the matching income item with `set_amount`.
 

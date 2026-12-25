@@ -27,7 +27,7 @@ There is no local code: the plugin only declares the remote server and the skill
 
 It reads what your dashboard shows: cash, safe to spend, forecast, Cash Flow items, bank transactions, business income, goals, pockets, one-offs and items for sale.
 
-It can change amounts in your plan, create Cash Flow items, assign transactions, add one-offs, and create, change or delete goals, pockets and sales. It asks before every change, and every change can be undone, from the assistant or from the dashboard.
+It can change amounts in your plan, update an account's balance, create Cash Flow items, assign transactions, add one-offs, and create, change or delete goals, pockets and sales. It asks before every change, and every change can be undone, from the assistant or from the dashboard.
 
 It can't move real money, make payments, delete Cash Flow items, or change bank connections, settings or passwords. Moving money into a pocket only changes the dashboard's count.
 
