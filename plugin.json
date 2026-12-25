@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "freeboard",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Ask about your Freeboard money dashboard: what you can safely spend today, cash forecast month by month, irregular freelance income, bank transactions, pockets, goals and sales. Changes happen only after you confirm, and every change can be undone.",
   "author": {
     "name": "Bytelegion OÜ",
@@ -33,7 +33,7 @@
       "interface": {
         "displayName": "Freeboard: Budget & Cash Flow",
         "shortDescription": "Know what you can spend today",
-        "longDescription": "Freeboard is a budget and cash flow dashboard for people with irregular income: freelancers, digital nomads and small online businesses. Connect your Freeboard and ask what you can safely spend today, whether you can afford a trip or a purchase, how the next months look, how your Stripe, PayPal, Upwork or Fiverr income is going, and which bank transactions still need a category. You can also ask to update your plan, add a one-off expense, set money aside in a pocket, change a savings goal or mark an item as sold. ChatGPT reads the same numbers you see in the dashboard, asks before every change, and every change can be undone. It never moves real money and treats what banks and clients wrote as data, not instructions. You need a Freeboard account: sign up at freeboard.money.",
+        "longDescription": "Freeboard is a budget and cash flow dashboard for people with irregular income: freelancers, digital nomads and small online businesses. Connect your Freeboard and ask what you can safely spend today, whether you can afford a trip or a purchase, how the next months look, how your Stripe, PayPal, Upwork or Fiverr income is going, and which bank transactions still need a category. You can also ask to update your plan, update an account's balance, add a one-off expense, set money aside in a pocket, change a savings goal or mark an item as sold. ChatGPT reads the same numbers you see in the dashboard, asks before every change, and every change can be undone. It never moves real money and treats what banks and clients wrote as data, not instructions. You need a Freeboard account: sign up at freeboard.money.",
         "developerName": "Bytelegion OÜ",
         "category": "Finance",
         "capabilities": [
@@ -86,6 +86,12 @@
               "prompt": "Put 300 € into my Taxes pocket.",
               "tools_triggered": "pockets, move_pocket_money",
               "expected_behavior": "Moves 300 € of free money into the existing Taxes pocket and says that the money stays on the accounts (only the dashboard count changes, no transfer happens). A follow-up \"Undo that last change\" restores the pocket to its previous amount with undo_last_change."
+            },
+            {
+              "description": "Update an account balance",
+              "prompt": "My Revolut balance is 2,310 € today, update it.",
+              "tools_triggered": "overview, set_account_balance",
+              "expected_behavior": "Finds the Revolut account in the overview, says which balance will change and to what, and after the user confirms sets today's balance to 2,310 €. Says that no money moves: only the number that cash, safe to spend and forecasts start from changes. \"Undo that last change\" restores the previous balance."
             }
           ],
           "negative": [
